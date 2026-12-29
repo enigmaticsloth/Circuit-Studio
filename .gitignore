@@ -1,0 +1,12 @@
+# Local preferences and Finder metadata
+.DS_Store
+/.claude/
+*.code-workspace
+
+# Generated app, build files, and local distribution archive
+*.app/
+.build/
+/Circuit Studio.zip
+
+# Test dependencies
+node_modules/

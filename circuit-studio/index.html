@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Studio</title>
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#24594e"/>
+        <g fill="none" stroke="#fcf9e8" stroke-width="1.9" stroke-linecap="round">
+          <path d="M23 10H15a8 8 0 0 0 0 16h8M14 18h12"/>
+          <circle cx="24" cy="10" r="2.2" fill="#24594e"/>
+          <circle cx="24" cy="26" r="2.2" fill="#24594e"/>
+        </g>
+        <circle cx="26" cy="18" r="2.7" fill="#f2c37b"/>
+      </svg>
+      <div><span>Circuit Studio</span><em id="projectName">Untitled</em></div>
+    </div>
+    <div class="tool-group" id="fileTools">
+      <button id="btnNew" title="New Project (⌘N)"><svg class="icon" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 15h7m-3.5-3.5v7"/></svg>New</button>
+      <button id="btnOpen" title="Open Project (⌘O)"><svg class="icon" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19l3-8h16l-3 8a1 1 0 0 1-1 1H4z"/></svg>Open</button>
+      <button id="btnSave" title="Save Project (⌘S)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 3h12l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2M7 3v6h9V3M7 21v-8h10v8"/></svg>Save</button>
+      <button id="btnSaveAs" title="Save As… (⇧⌘S)">Save As</button>
+      <span class="sep"></span>
+      <button id="btnImport" title="Import a Fritzing .fzz, Wokwi ZIP or diagram with optional .ino, EasyEDA Standard JSON, or Arduino sketch"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Import</button>
+      <details id="exportMenu">
+        <summary title="Export a design, fabrication files, or an image"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Export<svg class="icon caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div>
+          <small>Circuit design</small>
+          <button id="outKiProject" title="Includes the schematic, project libraries, and any saved PCB layout">KiCad Project <span>.zip</span></button>
+          <button id="outSchematic">KiCad Schematic <span>.kicad_sch</span></button>
+          <button id="outNetlist">KiCad Netlist <span>.net</span></button>
+          <button id="outPCB">PCB Layout <span>Gerber</span></button>
+          <button id="outFritzing">Fritzing <span>.fzz</span></button>
+          <button id="outEasyeda">EasyEDA Standard <span>.json</span></button>
+          <small>Simulation and code</small>
+          <button id="outWokwi">Wokwi Project <span>.zip</span></button>
+          <button id="outDiagram">Wokwi Diagram <span>diagram.json</span></button>
+          <button id="outIno">Arduino Sketch <span>.ino</span></button>
+          <small>Images</small>
+          <button id="btnExportSVG" title="Export the circuit as a vector image">Export SVG</button>
+          <button id="btnExportPNG" title="Export the entire canvas at 2× resolution">Export PNG</button>
+          <button id="btnShot" title="Capture the current view, including live LCD and LED states">Capture View</button>
+        </div>
+      </details>
+    </div>
+    <div class="tool-group" id="designTools">
+      <button id="btnTidy" title="Route wires around components and separate parallel runs"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v10a2 2 0 0 0 2 2h7M3 11h3a2 2 0 0 1 2 2v6m8-14v6a2 2 0 0 0 2 2h3"/></svg>Tidy Wires</button>
+      <button id="btnSchematic" title="Preview the schematic, edit the PCB, or export to KiCad"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h6a2 2 0 0 1 2 2V14M14 18H8a2 2 0 0 1-2-2v-6"/></svg>Schematic / PCB</button>
+    </div>
+    <div class="tool-group sim-group">
+      <button id="btnSimRun" class="run" title="Run the Arduino sketch"><svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></svg>Run</button>
+      <button id="btnSimStop" class="stop" title="Stop" disabled><svg class="icon" viewBox="0 0 24 24"><rect width="13" height="13" x="5.5" y="5.5" fill="currentColor" rx="2"/></svg>Stop</button>
+    </div>
+    <button id="btnTheme" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 14.3A9.2 9.2 0 0 1 9.7 3.1a9.1 9.1 0 1 0 11.2 11.2Z"/></svg>
+      <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+
+  <div id="main">
+    <aside id="palette">
+      <div class="palette-head">Parts</div>
+      <label class="search-box">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="componentSearch" type="search" placeholder="Search parts" aria-label="Search parts">
+      </label>
+      <div id="paletteBody"></div>
+      <div id="noResults" hidden>No matching parts</div>
+    </aside>
+
+    <div id="canvasWrap">
+      <svg id="canvas" tabindex="0" aria-label="Circuit canvas"></svg>
+      <div id="canvasTools" class="tray">
+        <button id="btnUndo" aria-label="Undo" title="Undo (⌘Z)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 1 1 0 12h-3M9 5l-5 5 5 5" transform="translate(0 -2)"/></svg></button>
+        <button id="btnRedo" aria-label="Redo" title="Redo (⇧⌘Z)"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10H10a6 6 0 1 0 0 12h3M15 5l5 5-5 5" transform="translate(0 -2)"/></svg></button>
+        <span class="sep"></span>
+        <button id="btnRotate" aria-label="Rotate" title="Rotate selection (R)"><svg class="icon" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.3 5M20 4v6h-6"/></svg></button>
+        <button id="btnDelete" aria-label="Delete" title="Delete selection (Del)"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></svg></button>
+        <span class="sep"></span>
+        <div id="wireColors" role="group" aria-label="Wire color"><span>Wire</span></div>
+      </div>
+      <div id="canvasHint" hidden>
+        <svg width="172" height="108" viewBox="0 0 172 108" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="85" cy="96" rx="52" ry="3.5" fill="#e5e7dd"/>
+          <g stroke-width="2.6">
+            <path d="M15 58C39 58 31 87 55 87S79 74 79 54" stroke="#508173"/>
+            <path d="M93 54C93 79 98 86 117 86S130 62 143 57C150 54 155 57 158 61" stroke="#bd8256"/>
+            <circle cx="13" cy="58" r="4" stroke="#508173" fill="#fbfaf5"/>
+            <circle cx="159" cy="62" r="4" stroke="#bd8256" fill="#fbfaf5"/>
+          </g>
+          <g stroke="#345b50" stroke-width="2.1">
+            <path d="M70 55V40a16 16 0 0 1 32 0v15" fill="#f5cf8e"/>
+            <path d="M77 38c0-4 3-7 7-8" stroke="#fffaf0" stroke-width="3"/>
+            <path d="M79 55V43l7 6 7-6v12"/>
+            <rect x="66" y="54" width="40" height="7" rx="3" fill="#e5ece3"/>
+          </g>
+          <path d="M86 6v10M64 12l5 8m-21 6 9 5m51-19-5 8m21 6-9 5M48 53h8m60 0h8" stroke="#c79547" stroke-width="2.6"/>
+        </svg>
+        <h1>Start a circuit</h1>
+        <p>Drag a part onto the canvas. Click two pins to connect them.</p>
+        <button id="btnDemo">Open Blink example <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="zoomTools" class="tray">
+        <button id="btnZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+        <span id="zoomLabel">100%</span>
+        <button id="btnZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <span class="sep"></span>
+        <button id="btnZoomFit" aria-label="Fit to view" title="Fit all parts in the window"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></button>
+      </div>
+      <div id="pinTip" hidden></div>
+      <div id="toast" role="status" hidden></div>
+    </div>
+
+    <aside id="rightPanel">
+      <div class="tabs">
+        <button class="tab active" data-tab="props"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3m5 0h8M4 16h8m5 0h3"/><circle cx="9.5" cy="8" r="2.5"/><circle cx="14.5" cy="16" r="2.5"/></svg>Properties</button>
+        <button class="tab" data-tab="code"><svg class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code &amp; Run</button>
+      </div>
+      <div id="tab-props" class="tab-page active">
+        <div id="propPanel"></div>
+      </div>
+      <div id="tab-code" class="tab-page">
+        <div class="run-row">
+          <button id="btnSimRun2" class="run-big" title="Run the Arduino sketch">▶ Run simulation</button>
+          <button id="btnSimStop2" class="stop-big" disabled title="Stop">■ Stop</button>
+        </div>
+        <div class="code-toolbar">
+          <p class="sim-lock-hint">Stop the simulation to edit or import code, change boards, or adjust the speed.</p>
+          <select id="simBoard" title="Target board"></select>
+          <select id="simSpeed" title="Simulation speed">
+            <option value="1">1× speed</option>
+            <option value="5">×5</option>
+            <option value="20">×20</option>
+            <option value="0">Fastest</option>
+          </select>
+          <select id="simExample" title="Open the demo project or load a sample sketch">
+            <option value="">Examples…</option>
+            <optgroup label="Open project">
+              <option value="demo">Blink circuit and sketch</option>
+            </optgroup>
+            <optgroup label="Replace code only">
+              <option value="blink">Blink (built-in LED)</option>
+              <option value="lcd">I²C LCD</option>
+              <option value="keypad">4×4 keypad to Serial</option>
+              <option value="pressure">SSC pressure sensor</option>
+              <option value="pwm">PWM pump and motor</option>
+            </optgroup>
+          </select>
+          <button id="btnLoadIno" title="Import an Arduino sketch">Import .ino</button>
+          <label class="sim-opt" title="Supply simulated power to unconnected modules (SSC at 5 V and L298N at 12 V)">
+            <input type="checkbox" id="chkAutoPower" checked> Auto power
+          </label>
+        </div>
+        <textarea id="codeEditor" aria-label="Arduino sketch" spellcheck="false" placeholder="// Paste or import an Arduino sketch here
+// Supports pinMode, digitalWrite, analogWrite, analogRead, delay, millis
+//        Serial, LiquidCrystal_I2C, Keypad, and more"></textarea>
+      </div>
+      <section id="serialPanel" aria-label="Serial Monitor">
+        <div class="serial-head">
+          <span>Serial Monitor</span>
+          <button id="btnSerialClear">Clear</button>
+        </div>
+        <pre id="serialMon"></pre>
+        <div class="serial-send">
+          <input id="serialInput" type="text" aria-label="Send to serial port" spellcheck="false" placeholder="Type a message and press Enter">
+          <button id="btnSerialSend">Send</button>
+        </div>
+      </section>
+      <div id="simFeedback" hidden>
+        <div id="simStatus" role="status"></div>
+        <button id="simAction" hidden></button>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="saveState" role="status"></span>
+    <button id="btnRecover" hidden>Recover Draft</button>
+    <span id="stHint">Scroll to pan   ⌘ + scroll to zoom   Shift + drag to select   R to rotate   Delete to remove</span>
+    <span id="stInfo"></span>
+  </footer>
+</div>
+
+<div id="schModal" role="dialog" aria-label="Schematic preview" aria-modal="true" hidden>
+  <div class="sch-box">
+    <div class="sch-head">
+      <span class="sch-title">Schematic</span>
+      <span class="sch-note">Junction dots indicate connections. The breadboard is omitted.</span>
+      <span class="sch-actions">
+        <label class="sch-opt" title="Show part names below their symbols">
+          <input type="checkbox" id="chkSchNames"> Part names
+        </label>
+        <button id="btnSchMode" title="Switch between routed wires and net labels">Wires ▾</button>
+        <button id="btnSchSVG">Export SVG</button>
+        <button id="btnSchPNG">Export PNG</button>
+        <button id="btnSchFile" title="Export an editable .kicad_sch file">KiCad Schematic</button>
+        <button id="btnSchKicad" title="Export net connections and footprint assignments">Netlist</button>
+        <button id="btnSchPCB">PCB Layout</button>
+        <button id="btnSchClose">✕ Close</button>
+      </span>
+    </div>
+    <div class="sch-body" id="schBody"></div>
+  </div>
+</div>
+
+<dialog id="pcbDialog" aria-labelledby="pcbTitle">
+  <header>
+    <h2 id="pcbTitle">PCB Layout</h2>
+    <div class="pcb-modes">
+      <button id="pcbMove" aria-pressed="true">Place</button>
+      <button id="pcbWire" aria-pressed="false">Route</button>
+    </div>
+    <button id="pcbAuto">Auto-route</button>
+    <button id="pcbUndo" title="Undo PCB edit (⌘Z)">Undo</button>
+    <button id="pcbRedo" title="Redo PCB edit (⇧⌘Z)">Redo</button>
+    <span class="stretch"></span>
+    <button id="pcbKi">KiCad Project</button>
+    <button id="pcbFab">Export Gerbers</button>
+    <button id="pcbDone">Done</button>
+  </header>
+  <div class="pcb-work">
+    <div class="pcb-area">
+      <div id="pcbStage"><svg id="pcbView" aria-label="PCB top view" tabindex="0"></svg></div>
+      <div class="pcb-legend">
+        <span>Through-hole pad</span><span>Bottom copper</span><span>Unrouted</span>
+        <span class="stretch"></span>
+        <button id="pcbMinus" aria-label="Zoom out">−</button>
+        <button id="pcbFit" title="Fit to window">100%</button>
+        <button id="pcbPlus" aria-label="Zoom in">＋</button>
+      </div>
+    </div>
+    <aside>
+      <h3>Board and tracks <small>mm</small></h3>
+      <div class="pcb-dims">
+        <label>Width<input type="number" id="pcbWidth" min="10" max="500" step="0.1"></label>
+        <label>Height<input type="number" id="pcbHeight" min="10" max="500" step="0.1"></label>
+        <label>Track (mm)<select id="pcbGauge">
+          <option>0.25</option><option selected>0.4</option><option>0.6</option><option>0.8</option><option>1.2</option>
+        </select></label>
+      </div>
+      <p>Two-layer board · Bottom routing<br>Clearance 0.2 mm · Edge gap 0.5 mm</p>
+      <h3 id="pcbFocus">Parts</h3>
+      <p id="pcbDesc"></p>
+      <div class="pcb-row">
+        <button id="pcbRotate">Rotate 90°</button>
+        <button id="pcbDelete">Delete track</button>
+        <button id="pcbHeader" hidden>Use external header</button>
+      </div>
+      <div id="pcbPinout"></div>
+      <h3>Layout checks</h3>
+      <div id="pcbChecks"></div>
+      <div class="pcb-row">
+        <button id="pcbPrune" hidden>Remove invalid tracks</button>
+        <button id="pcbClear">Clear tracks</button>
+        <button id="pcbReset">Reset layout</button>
+      </div>
+    </aside>
+  </div>
+  <footer id="pcbHint" role="status"></footer>
+</dialog>
+<dialog id="projectDialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+  <h2 id="dialogTitle"></h2>
+  <p id="dialogText"></p>
+  <div>
+    <button id="dialogDiscard">Discard</button>
+    <button id="dialogCancel">Cancel</button>
+    <button id="dialogAccept">Save</button>
+  </div>
+</dialog>
+<input type="file" id="fileOpen" accept=".cstudio,.json,application/json" hidden>
+<input type="file" id="fileImport" multiple accept=".json,.fzz,.zip,.ino,.cstudio" hidden>
+<input type="file" id="fileIno" accept=".ino,.txt,.c,.cpp" hidden>
+
+<script src="js/util.js"></script>
+<script src="js/registry.js"></script>
+<script src="js/router.js"></script>
+<script src="js/components/boards.js"></script>
+<script src="js/components/basic.js"></script>
+<script src="js/components/actuators.js"></script>
+<script src="js/components/modules.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/simulator.js"></script>
+<script src="js/schematic.js"></script>
+<script src="js/vendor/pako.min.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/kicad.js"></script>
+<script src="js/fritzing.js"></script>
+<script src="js/wokwi.js"></script>
+<script src="js/easyeda.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/project.js"></script>
+<script src="js/exchange.js"></script>
+<script src="js/pcb.js"></script>
+<script src="js/pcb-router.js"></script>
+<script src="js/pcb-kicad.js"></script>
+<script src="js/fabrication.js"></script>
+<script src="js/pcb-ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
