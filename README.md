@@ -4,13 +4,25 @@
 
 Draw a circuit on a virtual breadboard, run an Arduino sketch, and see what changes when you adjust the code or wiring. You can try your first idea offline, without a physical board, an account, or a separate Arduino installation.
 
+**[Download Circuit Studio 1.1.1](https://github.com/enigmaticsloth/Circuit-Studio/releases/tag/v1.1.1)** · [Mac app (Apple silicon, macOS 12+)][mac-zip] · [Browser version (Windows, Linux, Mac)][web-zip]
+
+[mac-zip]: https://github.com/enigmaticsloth/Circuit-Studio/releases/download/v1.1.1/Circuit-Studio-macOS-arm64.zip
+[web-zip]: https://github.com/enigmaticsloth/Circuit-Studio/releases/download/v1.1.1/Circuit-Studio-Web.zip
+
 [![Circuit Studio demo showing the Blink circuit, an Arduino sketch change, and automatic PCB routing](docs/demo.webp)](Circuit%20Studio%20Demo.mp4)
 
-[Watch the 38-second demo in 1080p](Circuit%20Studio%20Demo.mp4) · [Download the project](https://github.com/enigmaticsloth/Circuit-Studio/archive/refs/heads/main.zip)
+[Watch the 38-second demo in 1080p](Circuit%20Studio%20Demo.mp4) · [Download the source code](https://github.com/enigmaticsloth/Circuit-Studio/archive/refs/heads/main.zip)
+
+## Open Circuit Studio
+
+- **Mac app** — On an Apple silicon Mac running macOS 12 or later, unzip the [Mac download][mac-zip] and open `Circuit Studio.app`. The app is ad hoc signed and has not been notarized by Apple. If macOS blocks it, use the browser version.
+- **Desktop browser** — Extract the [web ZIP][web-zip] and open `circuit-studio/index.html`. Keep the folder together so the browser can load the scripts and styles.
+
+If you downloaded the source code, open [circuit-studio/index.html](circuit-studio/index.html) locally or [build the Mac app](#build-the-macos-app).
 
 ## Make an LED blink
 
-1. Download and unzip the project, then open [circuit-studio/index.html](circuit-studio/index.html) from the extracted folder in a desktop browser. On macOS 12 or later, you can also [build the Mac app](#build-the-macos-app) and open **Circuit Studio.app**.
+1. Open Circuit Studio using either [download](#open-circuit-studio).
 2. Select **Open Blink example** on the blank canvas. The example connects an Arduino Uno to a red LED through a 220 Ω resistor.
 3. Click **Run**. At 1× speed, the red LED and the Uno’s yellow **L** light turn on for half a second and off for half a second.
 4. Click **Stop** and open **Code & Run**. Change **both** `delay(500)` calls to `delay(250)`. Click **Run** again. The LEDs now blink twice as fast.
